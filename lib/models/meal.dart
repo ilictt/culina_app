@@ -1,0 +1,45 @@
+enum Complexity { jednostavno, srednje, izazovno }
+
+enum Affordability { pristupacno, skuplje, luksuzno }
+
+class Meal {
+  const Meal({
+    required this.id,
+    required this.categories,
+    required this.title,
+    required this.description,
+    required this.imageUrl,
+    required this.ingredients,
+    required this.steps,
+    required this.duration,
+    required this.complexity,
+    required this.affordability,
+    required this.bezGlutena,
+    required this.bezLaktoze,
+    required this.posno,
+    required this.vegetarijanski,
+    required this.calories,
+    required this.protein,
+    required this.carbs,
+    required this.fat,
+  });
+
+  final String id;
+  final List<String> categories;
+  final String title;
+  final String imageUrl;
+  final List<String> ingredients;
+  final List<String> steps;
+  final int duration;
+  final Complexity complexity;
+  final Affordability affordability;
+  final bool bezGlutena;
+  final bool bezLaktoze;
+  final bool posno;
+  final bool vegetarijanski;
+  final int calories;
+  final int protein;
+  final int carbs;
+  final int fat;
+  final String description;
+}
