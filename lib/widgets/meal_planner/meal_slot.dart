@@ -16,9 +16,9 @@ String slotLabel(MealSlot slot) {
 IconData slotIcon(MealSlot slot) {
   switch (slot) {
     case MealSlot.breakfast:
-      return Icons.free_breakfast;
+      return Icons.free_breakfast_outlined;
     case MealSlot.lunch:
-      return Icons.lunch_dining;
+      return Icons.fastfood;
     case MealSlot.dinner:
       return Icons.dinner_dining;
   }

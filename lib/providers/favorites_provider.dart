@@ -1,27 +1,55 @@
 //import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:culina_app/models/meal.dart';
+import 'dart:async';
+import 'package:culina_app/services/local_storage_service.dart';
 
 class FavoriteMealsNotifier extends StateNotifier<List<Meal>> {
-  //ne mogu da editujem existing value in memory, zbog statenotifier klase, uvek moram da kreiras novu, znaci nema ADD I REMOVE
+  FavoriteMealsNotifier(this._storage) : super([]) {
+    _loadFavorites();
+  }
 
-  FavoriteMealsNotifier() : super([]);
+  final LocalStorageService _storage;
+
+  Future<void> _loadFavorites() async {
+    final data = await _storage.loadJson(LocalStorageService.favoritesFileName);
+
+    if (data == null) return;
+
+    if (data is List) {
+      final loaded = data
+          .whereType<Map<String, dynamic>>()
+          .map((m) => Meal.fromJson(m))
+          .toList();
+
+      state = loaded;
+    }
+  }
+
+  Future<void> _saveFavorites() async {
+    final list = state.map((m) => m.toJson()).toList();
+    await _storage.saveJson(LocalStorageService.favoritesFileName, list);
+  }
+
   bool toggleMealFavoriteStatus(Meal meal) {
-    final mealIsFavorite = state.contains(meal);
+    final mealIsFavorite = state.any((m) => m.id == meal.id);
+
     if (mealIsFavorite) {
-      //remove
-      state = state
-          .where((m) => m.id != meal.id)
-          .toList(); //posto ne mogu da idem remove, svaki put pravim novu listu pa ovde kazem da ako postoji vec u listi onda samo ga ne returnujem
+      state = state.where((m) => m.id != meal.id).toList();
+      unawaited(_saveFavorites());
       return false;
     } else {
       state = [...state, meal];
+      unawaited(_saveFavorites());
       return true;
-    } //izvucem sve sto je bilo u prethodnoj, napravim novo i dodam meal
+    }
   }
 
+  //izvucem sve sto je bilo u prethodnoj, napravim novo i dodam meal
+  //posto ne mogu da idem remove, svaki put pravim novu listu pa ovde kazem da ako postoji vec u listi onda samo ga ne returnujem
   void removeById(String id) {
     state = state.where((m) => m.id != id).toList();
+    unawaited(_saveFavorites());
   }
 
   bool isFavorite(String id) {
@@ -31,5 +59,5 @@ class FavoriteMealsNotifier extends StateNotifier<List<Meal>> {
 
 final favoriteMealsProvider =
     StateNotifierProvider<FavoriteMealsNotifier, List<Meal>>((ref) {
-      return FavoriteMealsNotifier();
+      return FavoriteMealsNotifier(LocalStorageService());
     });

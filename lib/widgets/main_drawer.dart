@@ -20,7 +20,7 @@ class MainDrawer extends StatelessWidget {
                 children: [
                   Text(
                     'Culina',
-                    style: GoogleFonts.montserrat(
+                    style: GoogleFonts.playfairDisplay(
                       fontSize: 32,
                       fontWeight: FontWeight.w700,
                       color: Color(0xFF283618),
@@ -96,10 +96,7 @@ class _DrawerItem extends StatelessWidget {
       leading: Icon(icon, size: 22, color: textColor),
       title: Text(
         title,
-        style: GoogleFonts.montserrat(
-          fontSize: 15,
-          color: textColor,
-        ),
+        style: GoogleFonts.montserrat(fontSize: 15, color: textColor),
       ),
       onTap: onTap,
     );

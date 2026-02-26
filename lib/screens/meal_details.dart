@@ -53,7 +53,8 @@ class MealDetailsScreen extends ConsumerWidget {
                 ),
               );
             },
-            icon: AnimatedSwitcher( //za promenu srca + tranzicija
+            icon: AnimatedSwitcher(
+              //za promenu srca + tranzicija
               duration: const Duration(milliseconds: 300),
               switchInCurve: Curves.easeOutBack, // bounce/pop
               switchOutCurve: Curves.easeIn,
@@ -73,7 +74,9 @@ class MealDetailsScreen extends ConsumerWidget {
             icon: const Icon(Icons.delete),
             onPressed: () {
               ref.read(mealsProvider.notifier).removeMeal(meal.id);
-              ref.read(favoriteMealsProvider.notifier).removeById(meal.id);  //ukloni i iz favorites
+              ref
+                  .read(favoriteMealsProvider.notifier)
+                  .removeById(meal.id); //ukloni i iz favorites
 
               Navigator.of(context).popUntil((route) => route.isFirst);
               ScaffoldMessenger.of(context).showSnackBar(
@@ -165,7 +168,7 @@ class MealDetailsScreen extends ConsumerWidget {
                               fontWeight: FontWeight.w500,
                             ),
                           ),
-                          const SizedBox(width: 14),
+                          const SizedBox(width: 10),
 
                           Icon(
                             Icons.attach_money,
@@ -174,7 +177,7 @@ class MealDetailsScreen extends ConsumerWidget {
                               0xFF4A3428,
                             ).withValues(alpha: 0.7),
                           ),
-                          const SizedBox(width: 6),
+                          const SizedBox(width: 3),
                           Text(
                             affordabilityText,
                             style: TextStyle(

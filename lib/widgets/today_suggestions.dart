@@ -2,8 +2,8 @@ import 'dart:io';
 import 'package:culina_app/main.dart';
 import 'package:flutter/material.dart';
 import 'package:culina_app/models/meal.dart';
-
-
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:culina_app/providers/favorites_provider.dart';
 
 class TodaySuggestions extends StatelessWidget {
   const TodaySuggestions({
@@ -37,7 +37,7 @@ class TodaySuggestions extends StatelessWidget {
 
     return picked;
   }
-  
+
   @override
   Widget build(BuildContext context) {
     final picks = _randomMeals(meals);
@@ -48,21 +48,19 @@ class TodaySuggestions extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          'Predlozi dana:',
+          'Preporuke:',
           style: Theme.of(context).textTheme.titleLarge!.copyWith(
-            fontWeight: FontWeight.w800,
+            fontWeight: FontWeight.w700,
             color: Theme.of(context).brightness == Brightness.dark
                 ? Colors
                       .white // u dark modu
                 : null,
-                
           ),
         ),
         const SizedBox(height: 10),
 
-
         SizedBox(
-          height: 190,
+          height: 210,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
             padding: const EdgeInsets.symmetric(horizontal: 2),
@@ -81,14 +79,16 @@ class TodaySuggestions extends StatelessWidget {
   }
 }
 
-class _TodayMealCard extends StatelessWidget {
-  const _TodayMealCard({required this.meal, required this.onTap});
+class _TodayMealCard extends ConsumerWidget {
+  _TodayMealCard({required this.meal, required this.onTap});
 
   final Meal meal;
   final void Function() onTap;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final favorites = ref.watch(favoriteMealsProvider);
+    final isFav = favorites.any((m) => m.id == meal.id);
     final border = BorderRadius.circular(20);
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final t = textBrown(context);
@@ -104,7 +104,7 @@ class _TodayMealCard extends StatelessWidget {
       borderRadius: border,
       onTap: onTap,
       child: Container(
-        width: 150,
+        width: 160,
         decoration: BoxDecoration(
           color: isDark
               ? Colors.white.withValues(alpha: 0.08)
@@ -137,43 +137,62 @@ class _TodayMealCard extends StatelessWidget {
               ),
             ),
 
-            Padding(
-              padding: const EdgeInsets.fromLTRB(12, 10, 12, 8),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    meal.title,
-                    maxLines: 2,
-                    overflow: TextOverflow
-                        .ellipsis, //da mi doda ... na kraju ako je naziv duzi od 2 reda
-                    style: TextStyle(
-                      fontWeight: FontWeight.w800,
-                      fontSize: 14,
-                      color: t,
-                    ),
-                  ),
-                  const SizedBox(height: 6),
-                  Row(
-                    children: [
-                      Icon(
-                        Icons.schedule,
-                        size: 14,
-                        color: t.withValues(alpha: 0.65),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(12, 6, 6, 6),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      meal.title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        fontWeight: FontWeight.w800,
+                        fontSize: 14,
+                        color: t,
                       ),
-                      const SizedBox(width: 6),
-                      Text(
-                        '${meal.duration} min',
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: FontWeight.w600,
+                    ),
+
+                    const Spacer(),
+
+                    Row(
+                      children: [
+                        Icon(
+                          Icons.schedule,
+                          size: 14,
                           color: t.withValues(alpha: 0.65),
                         ),
-                      ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                ],
+                        const SizedBox(width: 6),
+                        Text(
+                          '${meal.duration} min',
+                          style: TextStyle(
+                            fontSize: 12,
+                            fontWeight: FontWeight.w600,
+                            color: t.withValues(alpha: 0.65),
+                          ),
+                        ),
+                        const Spacer(),
+                        IconButton(
+                          padding: EdgeInsets.zero,
+                          constraints: const BoxConstraints(),
+                          iconSize: 25,
+                          onPressed: () {
+                            ref
+                                .read(favoriteMealsProvider.notifier)
+                                .toggleMealFavoriteStatus(meal);
+                          },
+                          icon: Icon(
+                            isFav ? Icons.favorite : Icons.favorite_border,
+                            color: isFav
+                                ? const Color.fromARGB(255, 180, 27, 16)
+                                : t.withValues(alpha: 0.65),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
             ),
           ],

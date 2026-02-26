@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:culina_app/data/test_recepti.dart';
+import 'package:culina_app/data/test_meals.dart';
 import 'package:culina_app/models/meal.dart';
 import 'dart:io';
 import 'package:image_picker/image_picker.dart';

@@ -5,6 +5,8 @@ import 'dart:io';
 import 'package:culina_app/widgets/meal_planner/meal_slot_section.dart';
 import 'package:culina_app/widgets/meal_planner/meal_slot.dart';
 import 'package:culina_app/widgets/meal_planner/week_strip.dart';
+import 'dart:async';
+import 'package:culina_app/services/local_storage_service.dart';
 
 class MealPlannerScreen extends StatefulWidget {
   const MealPlannerScreen({super.key, required this.availableMeals});
@@ -15,10 +17,73 @@ class MealPlannerScreen extends StatefulWidget {
 }
 
 class _MealPlannerScreenState extends State<MealPlannerScreen> {
+  final LocalStorageService _storage = LocalStorageService();
   final Map<String, Map<MealSlot, List<Meal>>> _plan =
       {}; //nacin da cuvam plan obroka po danima, string mi je kljuc i to je datum, vrednost mi je mapa meal slot -dorucak i lista jela
   DateTime _selectedDate = DateTime.now();
+  @override
+  void initState() {
+    super.initState();
+    _loadPlan();
+  }
 
+  Future<void> _savePlan() async {
+    // pretvaramo _plan u JSON-friendly mapu (ključevi su string)
+    final out = <String, dynamic>{};
+
+    _plan.forEach((dateKey, dayMap) {
+      final dayOut = <String, dynamic>{};
+
+      for (final slot in MealSlot.values) {
+        final meals = dayMap[slot] ?? [];
+        dayOut[slot.name] = meals.map((m) => m.toJson()).toList();
+      }
+
+      out[dateKey] = dayOut;
+    });
+
+    await _storage.saveJson(LocalStorageService.mealPlanFileName, out);
+  }
+
+  Future<void> _loadPlan() async {
+    final data = await _storage.loadJson(LocalStorageService.mealPlanFileName);
+    if (data == null) return;
+
+    if (data is! Map) return;
+
+    final loaded = <String, Map<MealSlot, List<Meal>>>{};
+
+    data.forEach((dateKey, value) {
+      if (value is! Map) return;
+
+      final day = <MealSlot, List<Meal>>{
+        MealSlot.breakfast: [],
+        MealSlot.lunch: [],
+        MealSlot.dinner: [],
+      };
+
+      value.forEach((slotName, mealsJson) {
+        final slot = MealSlot.values.firstWhere(
+          (s) => s.name == slotName,
+          orElse: () => MealSlot.breakfast,
+        );
+
+        if (mealsJson is List) {
+          day[slot] = mealsJson
+              .whereType<Map<String, dynamic>>()
+              .map((m) => Meal.fromJson(m))
+              .toList();
+        }
+      });
+
+      loaded[dateKey.toString()] = day;
+    });
+
+    setState(() {
+      _plan.clear();
+      _plan.addAll(loaded);
+    });
+  }
   String _dateKey(DateTime d) {
     //pretvaranje u kljuc
     return '${d.year.toString().padLeft(4, '0')}-${d.month.toString().padLeft(2, '0')}-${d.day.toString().padLeft(2, '0')}';
@@ -38,6 +103,7 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
     setState(() {
       day[slot]!.add(meal);
     });
+    unawaited(_savePlan());
   }
 
   void _removeMealFromSlot(MealSlot slot, Meal meal) {
@@ -49,6 +115,7 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
     setState(() {
       day[slot]!.removeAt(index);
     });
+       unawaited(_savePlan());
 
     ScaffoldMessenger.of(context).clearSnackBars();
     ScaffoldMessenger.of(context).showSnackBar(
@@ -61,6 +128,7 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
             setState(() {
               day[slot]!.insert(index, meal);
             });
+            unawaited(_savePlan());
           },
         ),
       ),

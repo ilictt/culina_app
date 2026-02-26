@@ -15,7 +15,7 @@ Color textBrown(BuildContext context) {
 final theme = ThemeData(
   colorScheme: ColorScheme.fromSeed(
     brightness: Brightness.light,
-    seedColor: const Color(0xFF283618),
+    seedColor: const Color.fromARGB(255, 61, 82, 36),
   ),
   textTheme: GoogleFonts.montserratTextTheme(),
   appBarTheme: AppBarTheme(
@@ -51,6 +51,7 @@ class App extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      debugShowCheckedModeBanner: false,
       darkTheme: darkTheme,
       theme: theme,
       home: WelcomeScreen(),

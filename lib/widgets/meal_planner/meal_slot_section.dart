@@ -75,7 +75,7 @@ class MealSlotSection extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8),
             child: Text(
-              'Nema dodatih jela',
+              'Dodajte obrok za ovaj dan',
               style: TextStyle(color: Colors.grey[500]),
             ),
           )
@@ -92,7 +92,8 @@ class MealSlotSection extends StatelessWidget {
                   direction: DismissDirection.endToStart,
                   background: Container(
                     padding: const EdgeInsets.only(right: 20),
-                    alignment: Alignment.centerRight, //jer mi je kantica bila na sredini bez ovog
+                    alignment: Alignment
+                        .centerRight, //jer mi je kantica bila na sredini bez ovog
                     decoration: BoxDecoration(
                       color: Theme.of(context).colorScheme.error,
                       borderRadius: BorderRadius.circular(8),

@@ -29,8 +29,9 @@ class TabsScreen extends ConsumerStatefulWidget {
   }
 }
 
-class _TabsScreenState extends ConsumerState<TabsScreen> { // i ovde se menja nije samo state nego consumerstate
-    int _selectedPageIndex = 0;
+class _TabsScreenState extends ConsumerState<TabsScreen> {
+  // i ovde se menja nije samo state nego consumerstate
+  int _selectedPageIndex = 0;
 
   //final List<Meal> _favoriteMeals = [];
   // void _toggleMealFavoriteStatus(Meal meal) {
@@ -61,14 +62,18 @@ class _TabsScreenState extends ConsumerState<TabsScreen> { // i ovde se menja ni
 
     if (newMeal == null) return;
 
-    ref.read(mealsProvider.notifier).addMeal(newMeal); //OVDE TEK DODAJEM MEAL, A NE U NEWMEAL, tamo sam stavila pop(meal)
+    ref
+        .read(mealsProvider.notifier)
+        .addMeal(
+          newMeal,
+        ); //OVDE TEK DODAJEM MEAL, A NE U NEWMEAL, tamo sam stavila pop(meal)
 
     ScaffoldMessenger.of(
       context,
-    ).showSnackBar(const SnackBar(content: Text('Dodat recept!')));
+    ).showSnackBar(const SnackBar(content: Text('Recept je dodat!')));
   }
 
-//treba mi zbog side menija tj drawera
+  //treba mi zbog side menija tj drawera
   void _setScreen(String identifier) async {
     Navigator.of(context).pop();
     if (identifier == 'filters') {
@@ -91,17 +96,13 @@ class _TabsScreenState extends ConsumerState<TabsScreen> { // i ovde se menja ni
     }
   }
 
-  
-
   @override
   Widget build(BuildContext context) {
     final availableMeals = ref.watch(filteredMealsProvider);
 
-    Widget activePage = CategoriesScreen(
-      availableMeals: availableMeals,
-    );
-    var activePageTitle = 'Istraži';
-    
+    Widget activePage = CategoriesScreen(availableMeals: availableMeals);
+    var activePageTitle = ' ';
+
     if (_selectedPageIndex == 1) {
       final favoriteMeals = ref.watch(favoriteMealsProvider);
       activePage = MealsScreen(
@@ -119,6 +120,7 @@ class _TabsScreenState extends ConsumerState<TabsScreen> { // i ovde se menja ni
         backgroundColor: const Color(0xFF283618),
         foregroundColor: Colors.white,
         onPressed: _openAddMealScreen,
+        elevation: 5,
 
         child: const Icon(Icons.add),
       ),

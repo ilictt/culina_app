@@ -77,7 +77,7 @@ class WeekStrip extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 10),
 
           SizedBox(
             height: 62,

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:culina_app/data/test_recepti.dart';
+import 'package:culina_app/data/test_meals.dart';
 import 'package:culina_app/models/category.dart';
 import 'package:culina_app/models/meal.dart';
 import 'package:culina_app/screens/meal_details.dart';
@@ -42,7 +42,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
     }; //za predloge
 
     return Padding(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       child: SingleChildScrollView(
         physics: const BouncingScrollPhysics(),
         child: Column(
@@ -53,7 +53,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   Text(
-                    'Pronađite i spremite vaše',
+                    'Pronađite i pripremite',
                     style: Theme.of(context).textTheme.titleLarge!.copyWith(
                       fontWeight: FontWeight.w400,
                       color: Theme.of(context).colorScheme.onSurface,
@@ -152,7 +152,7 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
             Text(
               'Izaberite kategoriju:',
               style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                fontWeight: FontWeight.w500,
+                fontWeight: FontWeight.w400,
                 color: Theme.of(context).brightness == Brightness.dark
                     ? Colors.white
                     : null,
