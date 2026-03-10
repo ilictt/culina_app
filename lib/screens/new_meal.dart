@@ -12,8 +12,6 @@ class NewMealScreen extends StatefulWidget {
 }
 
 class _NewMealScreenState extends State<NewMealScreen> {
-  //final _formKey = GlobalKey<FormState>(); //da bi kasnije proverila sve forme
-
   //ovo dodajem zbog steppera
   int _currentStep = 0;
 
@@ -149,8 +147,8 @@ class _NewMealScreenState extends State<NewMealScreen> {
                           chosen.remove(c.id);
                         }
                       }
-                      // da se odmah osveži UI u dialogu
-                      (ctx as Element).markNeedsBuild();
+                      (ctx as Element)
+                          .markNeedsBuild(); // da se odmah osveži UI u dialogu
                     },
                     controlAffinity: ListTileControlAffinity.leading,
                     contentPadding: EdgeInsets.zero,
@@ -218,7 +216,7 @@ class _NewMealScreenState extends State<NewMealScreen> {
     final borderCol = isDark ? Colors.white24 : Colors.black26;
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Dodajte novi obrok')),
+      appBar: AppBar(title: const Text('Dodajte novi recept')),
       body: Stepper(
         currentStep: _currentStep,
         type: StepperType.vertical,
@@ -230,8 +228,7 @@ class _NewMealScreenState extends State<NewMealScreen> {
         onStepTapped: (i) => setState(() => _currentStep = i),
 
         onStepCancel: //dugme nazad treba uvek sem u 1.
-            _currentStep ==
-                0 
+        _currentStep == 0
             ? null
             : () => setState(() => _currentStep--),
 

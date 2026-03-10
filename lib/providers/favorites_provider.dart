@@ -32,7 +32,7 @@ class FavoriteMealsNotifier extends StateNotifier<List<Meal>> {
   }
 
   bool toggleMealFavoriteStatus(Meal meal) {
-    final mealIsFavorite = state.any((m) => m.id == meal.id);
+    final mealIsFavorite = state.any((m) => m.id == meal.id); //provera da li je u omiljenim
 
     if (mealIsFavorite) {
       state = state.where((m) => m.id != meal.id).toList();
@@ -43,16 +43,15 @@ class FavoriteMealsNotifier extends StateNotifier<List<Meal>> {
       unawaited(_saveFavorites());
       return true;
     }
-  }
-
-  //izvucem sve sto je bilo u prethodnoj, napravim novo i dodam meal
+  } //izvucem sve sto je bilo u prethodnoj, napravim novo i dodam meal
   //posto ne mogu da idem remove, svaki put pravim novu listu pa ovde kazem da ako postoji vec u listi onda samo ga ne returnujem
+  
   void removeById(String id) {
     state = state.where((m) => m.id != id).toList();
     unawaited(_saveFavorites());
   }
 
-  bool isFavorite(String id) {
+  bool isFavorite(String id) { //za srce
     return state.any((m) => m.id == id);
   }
 }

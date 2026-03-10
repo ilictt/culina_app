@@ -8,11 +8,13 @@ import 'package:culina_app/widgets/category_grid_item.dart';
 import 'package:flutter_staggered_grid_view/flutter_staggered_grid_view.dart';
 import 'package:culina_app/widgets/meals_search_delegate.dart';
 import 'package:culina_app/widgets/today_suggestions.dart';
-
 import '../main.dart';
 
 class CategoriesScreen extends StatefulWidget {
-  const CategoriesScreen({super.key, required this.availableMeals});
+  const CategoriesScreen({
+    super.key,
+    required this.availableMeals,
+  }); //ovi recepti su vec filtrirani u tabsscreenu preko provajdera
 
   final List<Meal> availableMeals;
 
@@ -38,8 +40,9 @@ class _CategoriesScreenState extends State<CategoriesScreen> {
   @override
   Widget build(BuildContext context) {
     final categoryTitleById = {
+      //za predloge moram, da bi po id dobio naziv
       for (final c in availableCategories) c.id: c.title,
-    }; //za predloge
+    };
 
     return Padding(
       padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),

@@ -32,23 +32,6 @@ class TabsScreen extends ConsumerStatefulWidget {
 class _TabsScreenState extends ConsumerState<TabsScreen> {
   // i ovde se menja nije samo state nego consumerstate
   int _selectedPageIndex = 0;
-
-  //final List<Meal> _favoriteMeals = [];
-  // void _toggleMealFavoriteStatus(Meal meal) {
-  //   final isExisting = _favoriteMeals.contains(meal);
-  //   if (isExisting) {
-  //     setState(() {
-  //       _favoriteMeals.remove(meal);
-  //     });
-  //     _showInfoMessage('Meal is no longer a favorite.');
-  //   } else {
-  //     setState(() {
-  //       _favoriteMeals.add(meal);
-  //     });
-  //     _showInfoMessage('Meal is marked as a favorite.');
-  //   }
-  // }
-
   void _selectPage(int index) {
     setState(() {
       _selectedPageIndex = index;
@@ -59,15 +42,8 @@ class _TabsScreenState extends ConsumerState<TabsScreen> {
     final newMeal = await Navigator.of(
       context,
     ).push<Meal>(MaterialPageRoute(builder: (ctx) => const NewMealScreen()));
-
     if (newMeal == null) return;
-
-    ref
-        .read(mealsProvider.notifier)
-        .addMeal(
-          newMeal,
-        ); //OVDE TEK DODAJEM MEAL, A NE U NEWMEAL, tamo sam stavila pop(meal)
-
+    ref.read(mealsProvider.notifier).addMeal(newMeal); //OVDE TEK DODAJEM MEAL, A NE U NEWMEAL, tamo sam stavila pop(meal)
     ScaffoldMessenger.of(
       context,
     ).showSnackBar(const SnackBar(content: Text('Recept je dodat!')));
@@ -107,7 +83,6 @@ class _TabsScreenState extends ConsumerState<TabsScreen> {
       final favoriteMeals = ref.watch(favoriteMealsProvider);
       activePage = MealsScreen(
         meals: favoriteMeals,
-        //onToggleFavorite: _toggleMealFavoriteStatus,
       );
       activePageTitle = 'Omiljeni recepti';
     }
@@ -121,15 +96,13 @@ class _TabsScreenState extends ConsumerState<TabsScreen> {
         foregroundColor: Colors.white,
         onPressed: _openAddMealScreen,
         elevation: 5,
-
         child: const Icon(Icons.add),
       ),
 
       floatingActionButtonLocation: FloatingActionButtonLocation.centerDocked,
-
       bottomNavigationBar: BottomNavigationBar(
         onTap: _selectPage,
-        currentIndex: _selectedPageIndex, //da bi se dole hajlajtovalo
+        currentIndex: _selectedPageIndex, 
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.list_outlined),

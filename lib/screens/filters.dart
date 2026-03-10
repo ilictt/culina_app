@@ -15,7 +15,7 @@ class FiltersScreen extends ConsumerWidget {
         title: const Text('Filteri'),
         actions: [
           IconButton(
-            icon: const Icon(Icons.refresh),
+            icon: const Icon(Icons.refresh), //reset dugme 
             onPressed: () {
               ref.read(filtersProvider.notifier).setFilters({
                 Filter.bezGlutena: false,
@@ -33,7 +33,7 @@ class FiltersScreen extends ConsumerWidget {
             },
           ),
           IconButton(
-            icon: const Icon(Icons.check),
+            icon: const Icon(Icons.check), //check dugme
             onPressed: () {
               Navigator.of(context).pop();
               ScaffoldMessenger.of(context).showSnackBar(

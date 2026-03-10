@@ -78,7 +78,7 @@ class MealDetailsScreen extends ConsumerWidget {
                   .read(favoriteMealsProvider.notifier)
                   .removeById(meal.id); //ukloni i iz favorites
 
-              Navigator.of(context).popUntil((route) => route.isFirst);
+              Navigator.of(context).popUntil((route) => route.isFirst); //vracam se na pocetnu
               ScaffoldMessenger.of(context).showSnackBar(
                 const SnackBar(
                   content: Text('Recept je obrisan.'),

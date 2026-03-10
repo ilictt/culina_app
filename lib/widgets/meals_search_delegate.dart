@@ -7,7 +7,8 @@ class MealsSearchDelegate extends SearchDelegate<Meal?> {
 
   final List<Meal> meals;
 
-  List<Meal> _filterMeals(String q) { //poenta mi je da bilo u nazivu, sastojcima ili u opisu bude trazena rec
+  List<Meal> _filterMeals(String q) {
+    //poenta mi je da bilo u nazivu, sastojcima ili u opisu bude trazena rec
     final queryLower = q.trim().toLowerCase();
     if (queryLower.isEmpty) return meals;
 
@@ -23,18 +24,17 @@ class MealsSearchDelegate extends SearchDelegate<Meal?> {
   }
 
   @override
-  List<Widget>? buildActions(BuildContext context) { //brisanje
+  List<Widget>? buildActions(BuildContext context) {
+    //brisanje
     return [
       if (query.isNotEmpty)
-        IconButton(
-          icon: const Icon(Icons.clear),
-          onPressed: () => query = '',
-        ),
+        IconButton(icon: const Icon(Icons.clear), onPressed: () => query = ''),
     ];
   }
 
   @override
-  Widget? buildLeading(BuildContext context) { //back
+  Widget? buildLeading(BuildContext context) {
+    //back
     return IconButton(
       icon: const Icon(Icons.arrow_back),
       onPressed: () => close(context, null),
@@ -42,7 +42,8 @@ class MealsSearchDelegate extends SearchDelegate<Meal?> {
   }
 
   @override
-  Widget buildResults(BuildContext context) { //sta se prikazuje
+  Widget buildResults(BuildContext context) {
+    //sta se prikazuje
     final results = _filterMeals(query);
 
     if (results.isEmpty) {
@@ -63,9 +64,7 @@ class MealsSearchDelegate extends SearchDelegate<Meal?> {
           onTap: () {
             close(context, meal);
             Navigator.of(context).push(
-              MaterialPageRoute(
-                builder: (_) => MealDetailsScreen(meal: meal),
-              ),
+              MaterialPageRoute(builder: (_) => MealDetailsScreen(meal: meal)),
             );
           },
         );

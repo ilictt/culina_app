@@ -24,7 +24,7 @@ class NutritionProgressCircle extends StatelessWidget {
       child: TweenAnimationBuilder<double>(
         //pocetak sam dodala kao animaciju kod kruga!!!
         tween: Tween<double>(begin: 0, end: (value / goal).clamp(0.0, 1.0)), //da ne predje 100%
-        duration: const Duration(milliseconds: 1000),
+        duration: const Duration(seconds: 2),
         curve: Curves.easeOutCubic,
         builder: (context, animatedProgress, child) {
           final displayedValue = (animatedProgress * goal).round();

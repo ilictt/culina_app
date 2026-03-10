@@ -1,9 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
-
 import 'package:path_provider/path_provider.dart';
 
-// jednostavan servis za cuvanje/ucitavanje podataka lokalno (u fajl).
 class LocalStorageService {
   static const String mealsFileName = 'meals.json';
   static const String favoritesFileName = 'favorites.json';
@@ -15,16 +13,15 @@ class LocalStorageService {
   }
 
   Future<void> saveJson(String fileName, Object data) async {
-    final file = await _getFile(fileName);
-    final jsonString = jsonEncode(data);
-    await file.writeAsString(jsonString);
+    final file = await _getFile(fileName); //nadjem documents fajl
+    final jsonString = jsonEncode(data); //podatke pretvorim u json string
+    await file.writeAsString(jsonString); //upisem te podatke u fajl
   }
 
-  /// Ucitaj JSON iz fajla. Ako fajl ne postoji (prvi start aplikacije), vraca null.
-  Future<dynamic> loadJson(String fileName) async {
+  Future<dynamic> loadJson(String fileName) async { //vraca sta god da je u fajlu, lista ili mapa, pa je zato dynamic
     try {
       final file = await _getFile(fileName);
-      final exists = await file.exists();
+      final exists = await file.exists(); //ako fajl ne postoji (prvi start aplikacije), vraca null
       if (!exists) return null;
 
       final jsonString = await file.readAsString();
@@ -32,22 +29,11 @@ class LocalStorageService {
 
       return jsonDecode(jsonString);
     } catch (_) {
-      // Ako je fajl ostecen ili json nije validan, radije vrati null
-      // (aplikacija ce koristiti default podatke).
-      return null;
+      return null; // ako je fajl ostecen ili json nije validan, vrati null
     }
   }
-
-  /// Opcionalno: obrisati fajl (npr. za "reset" podataka).
-  Future<void> deleteFile(String fileName) async {
-    final file = await _getFile(fileName);
-    if (await file.exists()) {
-      await file.delete();
-    }
-  }
-
-  /// Uklanja obrok iz celog meal plana po id-u.
-  /// Koristi se kad se recept obrise iz aplikacije.
+  
+  //kad recept obrisem da ga obrisem i iz plana
   Future<void> removeMealFromPlanById(String mealId) async {
     final data = await loadJson(mealPlanFileName);
     if (data == null || data is! Map) return;

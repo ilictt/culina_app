@@ -20,6 +20,7 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
   final LocalStorageService _storage = LocalStorageService();
   final Map<String, Map<MealSlot, List<Meal>>> _plan =
       {}; //nacin da cuvam plan obroka po danima, string mi je kljuc i to je datum, vrednost mi je mapa meal slot -dorucak i lista jela
+
   DateTime _selectedDate = DateTime.now();
   @override
   void initState() {
@@ -28,14 +29,13 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
   }
 
   Future<void> _savePlan() async {
-    // pretvaramo _plan u JSON-friendly mapu (ključevi su string)
-    final out = <String, dynamic>{};
+    final out = <String, dynamic>{};    // pretvaram _plan u JSONmapu (kljuc je string), jer _plan mapa koristi MealSlot kao kljuc, a JSON može da ima samo string kljuceve
 
     _plan.forEach((dateKey, dayMap) {
       final dayOut = <String, dynamic>{};
 
       for (final slot in MealSlot.values) {
-        final meals = dayMap[slot] ?? [];
+        final meals = dayMap[slot] ?? []; //vraca vrednost koja je lista obroka za kljuc slot
         dayOut[slot.name] = meals.map((m) => m.toJson()).toList();
       }
 
@@ -65,7 +65,7 @@ class _MealPlannerScreenState extends State<MealPlannerScreen> {
       value.forEach((slotName, mealsJson) {
         final slot = MealSlot.values.firstWhere(
           (s) => s.name == slotName,
-          orElse: () => MealSlot.breakfast,
+          orElse: () => MealSlot.breakfast, //da ne pukne
         );
 
         if (mealsJson is List) {

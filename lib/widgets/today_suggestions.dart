@@ -18,24 +18,8 @@ class TodaySuggestions extends StatelessWidget {
   final void Function(Meal meal) onMealTap;
 
   List<Meal> _randomMeals(List<Meal> meals) {
-    final shuffledMeals = List<Meal>.from(meals);
-    shuffledMeals.shuffle(); //da bi mi izmesao kategorije
-
-    final picked = <Meal>[];
-    final usedCategories = <String>{};
-
-    for (final m in shuffledMeals) {
-      final firstCat = m.categories.isNotEmpty ? m.categories.first : null;
-      if (firstCat == null) continue;
-
-      if (!usedCategories.contains(firstCat)) {
-        picked.add(m);
-        usedCategories.add(firstCat);
-      }
-      if (picked.length == 3) break;
-    }
-
-    return picked;
+    final shuffled = List<Meal>.from(meals)..shuffle();
+    return shuffled.take(3).toList();
   }
 
   @override

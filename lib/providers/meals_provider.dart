@@ -1,11 +1,10 @@
 import 'dart:async';
 
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+//import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
 import 'package:culina_app/data/test_meals.dart';
 import 'package:culina_app/models/meal.dart';
 import 'package:culina_app/services/local_storage_service.dart';
-
 
 class MealsNotifier extends StateNotifier<List<Meal>> {
   MealsNotifier(this._storage) : super(mealsList) {
@@ -18,14 +17,13 @@ class MealsNotifier extends StateNotifier<List<Meal>> {
     final data = await _storage.loadJson(LocalStorageService.mealsFileName);
 
     if (data == null) {
-      // prvi start ili nema fajla -> ostavi default test recepte
-      return;
+      return;       // prvi start ili nema fajla onda test recepti
     }
 
-    if (data is List) {
+    if (data is List) { //konvertovanje JSON u Meal objekte
       final loadedMeals = data
-          .whereType<Map<String, dynamic>>()
-          .map((m) => Meal.fromJson(m))
+          .whereType<Map<String, dynamic>>() //da uzmem samo elemente koji izgledaju kao json objekat
+          .map((m) => Meal.fromJson(m)) //svaki json objekat pretvaram u meal
           .toList();
 
       if (loadedMeals.isNotEmpty) {
@@ -47,9 +45,7 @@ class MealsNotifier extends StateNotifier<List<Meal>> {
   void removeMeal(String id) {
     state = state.where((meal) => meal.id != id).toList();
     unawaited(_saveMeals());
-
-      // NOVO:
-  _storage.removeMealFromPlanById(id);
+  _storage.removeMealFromPlanById(id); //moramda brisem i iz planera
   }
 }
 
